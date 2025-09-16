@@ -39,6 +39,8 @@ public class CustomDataProvider implements AnalyticsCustomDataProvider {
     }
 
     @Override public Map<String, Object> getCustomProperties(Object context) {
+        MessageContext messageContext = (MessageContext) context;
+        log.info(((AuthenticationContext) messageContext.getProperty("__API_AUTH_CONTEXT")).getAccessToken());
         if (context instanceof MessageContext) {
             Map<String, Object> customProperties = new HashMap<>();
             customProperties.put("tokenIssuer", getSynapseTokenIssuer((MessageContext) context));
